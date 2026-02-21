@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.P.S. English Academy | Student Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --bg: #0f0c29;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Glassmorphism Card */
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        .result-container { max-width: 800px; display: none; }
+
+        h1 { margin-bottom: 10px; font-weight: 700; letter-spacing: 1px; }
+        p { margin-bottom: 30px; color: var(--secondary); }
+
+        .input-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 5px; font-size: 0.9rem; color: var(--secondary); }
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            outline: none;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.02); opacity: 0.9; }
+
+        /* Marksheet Styles */
+        .marksheet {
+            background: white;
+            color: #333;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .header-main { border-bottom: 3px solid var(--primary); padding-bottom: 10px; margin-bottom: 20px; }
+        
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background: #f8f9fa; }
+
+        .badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+        }
+        .pass { background: #00b894; }
+        
+        .footer-sig {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            font-style: italic;
+        }
+
+        .no-print { margin-top: 20px; display: flex; gap: 10px; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+
+        @media print {
+            body { background: white !important; }
+            .no-print, .login-box { display: none !important; }
+            .container { border: none; box-shadow: none; background: white; width: 100%; max-width: 100%; }
+            .marksheet { border: 2px solid #333; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="loginBox">
+        <h1>T.P.S. Academy</h1>
+        <p>Student Results Portal</p>
+        <div class="input-group">
+            <label>Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter Full Name">
+        </div>
+        <div class="input-group">
+            <label>Roll Number</label>
+            <input type="number" id="rollNo" placeholder="Enter Roll No.">
+        </div>
+        <button onclick="login()">View Result</button>
+        <div id="error" style="color: #ff7675; margin-top: 15px; font-size: 0.8rem;"></div>
+    </div>
+
+    <div class="container result-container" id="resultBox">
+        <div class="marksheet" id="printArea">
+            <div class="header-main">
+                <h2 style="color: #6c5ce7;">T.P.S. ENGLISH ACADEMY</h2>
+                <p style="margin-bottom: 0; font-size: 0.8rem; color: #666;">Annual Examination Result - 2026</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                <div><strong>Name:</strong> <span id="resName"></span></div>
+                <div><strong>Roll No:</strong> <span id="resRoll"></span></div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr style="background: #6c5ce7; color: white;">
+                        <th>Subject</th>
+                        <th>Total Marks</th>
+                        <th>Obtained Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>General Proficiency</td>
+                        <td>16</td>
+                        <td id="resMarks" style="font-weight: bold; color: #6c5ce7;"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: right; margin-top: 20px;">
+                <h3>Percentage: <span id="resPercent" style="color: #e84393;"></span></h3>
+                <p>Status: <span class="badge pass">PASSED</span></p>
+            </div>
+
+            <div class="footer-sig">
+                <div>Class Teacher</div>
+                <div>
+                    <p>_________________</p>
+                    <p>Principal Signature</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="no-print">
+            <button onclick="window.print()">Download PDF / Print</button>
+            <button class="btn-outline" onclick="location.reload()">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        const students = [
+            { roll: 1, name: "Anushka", marks: 15 },
+            { roll: 2, name: "Avika", marks: 10 },
+            { roll: 3, name: "Dhruv", marks: 14 },
+            { roll: 4, name: "Gunjan", marks: 12.5 },
+            { roll: 5, name: "Kapil", marks: 12 },
+            { roll: 6, name: "Karanveer", marks: 12.5 },
+            { roll: 7, name: "Kartik", marks: 13 },
+            { roll: 8, name: "Krish", marks: 13.5 },
+            { roll: 9, name: "Manish", marks: 14.5 },
+            { roll: 10, name: "Rashmi", marks: 14 }
+        ];
+
+        function login() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            const rollInput = parseInt(document.getElementById('rollNo').value);
+            const error = document.getElementById('error');
+
+            const student = students.find(s => 
+                s.roll === rollInput && s.name.toLowerCase() === nameInput.toLowerCase()
+            );
+
+            if (student) {
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('resultBox').style.display = 'block';
+                
+                document.getElementById('resName').innerText = student.name;
+                document.getElementById('resRoll').innerText = student.roll;
+                document.getElementById('resMarks').innerText = student.marks;
+                
+                // Calculate percentage based on 16 total marks
+                const percentage = (student.marks / 16) * 100;
+                document.getElementById('resPercent').innerText = percentage.toFixed(2) + "%";
+            } else {
+                error.innerText = "Invalid Name or Roll Number. Please try again.";
+            }
+        }
+    </script>
+</body>
+</html>
